@@ -1,4 +1,4 @@
-VERSION = '0.2.5.0.1'
+VERSION = '0.2.5.0.2'
 
 # field names used in YAML data parsing and domain models
 FATHER           = 'father'

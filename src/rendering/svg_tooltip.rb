@@ -1,6 +1,7 @@
 # vim: ts=2 sw=2 expandtab
 require 'ruby_contracts'
 require 'family_constants'
+require 'cgi'
 
 # Builds SVG hover tooltips (<title>) and forward-compatible data-* attributes
 # for nodes (PersonNode or CoupleNode).
@@ -265,8 +266,8 @@ module SVGTooltip
       person = node.person
       attrs = "id=\"node_#{person.id}\" " \
               "data-person-id=\"#{person.id}\" " \
-              "data-given-name=\"#{person.given_name}\" " \
-              "data-surname=\"#{person.surname}\""
+              "data-given-name=\"#{CGI.escapeHTML(person.given_name.to_s)}\" " \
+              "data-surname=\"#{CGI.escapeHTML(person.surname.to_s)}\""
       birth_val = person.birth_date
       if birth_val && birth_val != DATA_NOT_AVAILABLE then
         attrs += " data-birth=\"#{birth_val}\""
@@ -279,7 +280,7 @@ module SVGTooltip
       data_hash ||= {}
       note_val = data_hash['note'] || data_hash['notes']
       if note_val && !note_val.to_s.empty? then
-        attrs += " data-note=\"#{note_val}\""
+        attrs += " data-note=\"#{CGI.escapeHTML(note_val.to_s)}\""
       end
       result = attrs
     elsif node.is_a?(CoupleNode) then

@@ -1,3 +1,5 @@
+require 'cgi'
+
 # Module for generating raw SVG XML elements.
 module SVGUtility
 
@@ -24,7 +26,8 @@ module SVGUtility
 
   def text(x, y, label, size, anchor = 'middle')
     "  <text x=\"#{x}\" y=\"#{y}\" font-family=\"Arial\" " \
-    "font-size=\"#{size}\" text-anchor=\"#{anchor}\">#{label}</text>"
+    "font-size=\"#{size}\" " \
+    "text-anchor=\"#{anchor}\">#{CGI.escapeHTML(label.to_s)}</text>"
   end
 
   def template(width, height, lines, nodes)

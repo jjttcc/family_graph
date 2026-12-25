@@ -1,4 +1,5 @@
 # vim: ts=2 sw=2 expandtab
+require 'cgi'
 require 'ruby_contracts'
 require 'debug_logger'
 require 'family_constants'
@@ -136,7 +137,7 @@ class GraphRenderer
     content = tooltip_content(node)
     data_attrs = data_attributes(node)
     svg_nodes << "  <g #{data_attrs}>"
-    svg_nodes << "    <title>#{content}</title>"
+    svg_nodes << "    <title>#{CGI.escapeHTML(content)}</title>"
     svg_nodes << rect(nx, ny, NODE_WIDTH, NODE_HEIGHT)
     texts.each { |x, y, l, s| svg_nodes << text(x, y, l, s) }
     svg_nodes << "  </g>"
