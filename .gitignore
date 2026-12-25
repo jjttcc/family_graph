@@ -22,7 +22,7 @@ GEMINI_*
 bin/cnvrtsvg
 bin/fgr
 /*.txt
-/work/
+#/work/
 /artifacts
 /*NOTES
 /*.log

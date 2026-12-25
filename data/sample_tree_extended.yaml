@@ -110,7 +110,7 @@ grandchild_gen2_302:
   surname: Doe
   birth-date: 1912-02-15
   father: child_gen1_200
-  spouse: edward_spouse_700, edward_spouse_b_705
+  spouse: edward_spouse_700; edward_spouse_b_705
 
 # Gen 1 (Edward's spouse's parents)
 edward_spouse_father_701:
